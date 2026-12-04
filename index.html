@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLUES ARGENTINO — Pasacasette</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#010409;--panel:#071426;--panel2:#0a1c33;--line:#1e3a5f;--blue:#2563eb;--sky:#60a5fa;--light:#dbeafe;--mut:#93c5fd;--cream:#e8f0ff}
+body{font-family:Ubuntu,system-ui,-apple-system,Segoe UI,sans-serif;background:
+radial-gradient(900px 420px at 50% -80px, rgba(37,99,235,.38) 0%, transparent 60%),
+radial-gradient(1100px 600px at 50% 0%, #0b1e3a 0%, #020617 52%, #000 100%);
+color:#e0f2fe;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);background-size:22px 22px;opacity:.22;pointer-events:none}
+header{max-width:1120px;margin:0 auto;padding:26px 16px 6px;text-align:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(96,165,250,.45);color:#bfdbfe;padding:7px 13px;border-radius:999px;font-size:11px;letter-spacing:.22em;background:rgba(7,20,38,.85);box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.4)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8;display:block}
+h1{font-size:clamp(42px,7.5vw,78px);line-height:.9;letter-spacing:-.02em;margin:16px 0 8px;font-weight:900;
+background:linear-gradient(180deg,#ffffff 0%, #dbeafe 38%, #60a5fa 62%, #1d4ed8 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 22px rgba(37,99,235,.55))}
+h1 em{font-style:normal;background:linear-gradient(180deg,#93c5fd,#2563eb);-webkit-background-clip:text;background-clip:text}
+.sub{color:#bfdbfe;font-size:16px;max-width:640px;margin:0 auto;line-height:1.5}
+.sub b{color:#fff}
+.topbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
+button{font-family:inherit;cursor:pointer;border:0}
+.btn{background:#0f2440;color:white;padding:12px 18px;border-radius:999px;font-weight:800;border:1px solid #2b4a7a;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.btn.primary{background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 10px 28px rgba(37,99,235,.55), inset 0 1px 0 rgba(255,255,255,.35);padding:13px 22px;font-size:15px}
+.btn.primary:active{transform:translateY(1px)}
+.btn.ghost{background:rgba(7,20,38,.9);border:1px solid #1e3a5f;color:#dbeafe}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.wrap{max-width:1120px;margin:0 auto;padding:10px 16px 28px;position:relative;z-index:2}
+.spot{height:14px;background:radial-gradient(closest-side, rgba(147,197,253,.35), transparent);filter:blur(2px);margin:2px 20px 0}
+/* DECK - hiperrealista */
+.deck{position:relative;border-radius:26px;padding:18px 18px 16px;overflow:visible;
+background:
+linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 8%, transparent 18%),
+linear-gradient(180deg,#1a2f52 0%, #0f2440 22%, #071426 55%, #020617 100%);
+border:1px solid #2b4a7a;box-shadow:0 36px 70px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.6)}
+.deck:before{content:"";position:absolute;inset:0;border-radius:26px;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px);pointer-events:none}
+.wood{position:absolute;top:10px;bottom:10px;width:12px;border-radius:8px;box-shadow:inset 0 0 10px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.4)}
+.wood.left{left:0;background:linear-gradient(90deg,#1a0f07,#3a2412 40%, #140b04 100%)}
+.wood.right{right:0;background:linear-gradient(90deg,#140b04,#3a2412 60%, #1a0f07 100%)}
+.screw{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #e2e8f0, #64748b 55%, #0f172a);box-shadow:0 1px 3px rgba(0,0,0,.7);z-index:3}
+.screw:after{content:"";position:absolute;left:2px;right:2px;top:7px;height:2px;background:#0f172a;transform:rotate(35deg);border-radius:99px}
+.screw.tl{left:22px;top:18px}.screw.tr{right:22px;top:18px}.screw.bl{left:22px;bottom:14px}.screw.br{right:22px;bottom:14px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 8px}
+.brand b{letter-spacing:.24em;font-size:13px;color:#fff;text-shadow:0 1px 0 #000}
+.brand small{color:#93c5fd;letter-spacing:.16em;font-size:10px}
+.leds{display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.08em;color:#93c5fd;background:#020617;padding:7px 10px;border-radius:999px;border:1px solid #1e3a5f}
+.dot{width:10px;height:10px;border-radius:50%;background:#1e293b;box-shadow:inset 0 0 4px #000}
+.dot.on{background:#38bdf8;box-shadow:0 0 14px #38bdf8}
+.dot.rec.on{background:#ef4444;box-shadow:0 0 12px #ef4444}
+.deck-grid{display:grid;grid-template-columns:1.62fr .88fr;gap:16px;margin-top:14px}
+@media(max-width:860px){.deck-grid{grid-template-columns:1fr}}
+.windowWrap{position:relative}
+.window{background:#000;border:3px solid #334155;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 2px #0f172a, inset 0 12px 34px rgba(0,0,0,.95), 0 8px 22px rgba(0,0,0,.5);position:relative;overflow:hidden;min-height:242px}
+.window:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.14) 42%,transparent 56%);pointer-events:none;z-index:5}
+.slot{height:10px;border-radius:99px;background:#0f172a;border:1px solid #1e293b;box-shadow:inset 0 2px 6px #000;position:relative;overflow:hidden;margin-bottom:10px}
+.slot:before{content:"";position:absolute;left:12%;right:12%;top:3px;height:3px;background:#020617;border-radius:99px}
+.slot.glow{box-shadow:0 0 14px #38bdf8;border-color:#38bdf8}
+.cassette-in{background:linear-gradient(180deg,#ffffff 0%, #dbeafe 55%, #bcd3ff 100%);color:#0a1628;border-radius:10px;padding:13px 14px 11px;min-height:172px;position:relative;box-shadow:0 5px 0 #64748b, 0 10px 22px rgba(0,0,0,.45);overflow:hidden;transition:transform .35s, filter .35s}
+.cassette-in:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1d4ed8,#38bdf8,#1d4ed8)}
+.cassette-in.empty{background:linear-gradient(180deg,#0a1526,#020617);color:#64748b;border:1px dashed #334155;box-shadow:none;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cassette-in.empty h3{color:#475569}
+.cassette-in.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.96) translateY(6px);filter:brightness(1.5)}100%{transform:scale(1) translateY(0)}}
+.cassette-in h3{font-size:26px;line-height:1;letter-spacing:-.01em;padding-right:52px}
+.cassette-in p{font-size:13px;color:#1e3a5f;margin-top:5px;line-height:1.4;max-width:92%}
+.meta{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:900;letter-spacing:.09em;background:#0a1628;color:#dbeafe;padding:5px 9px;border-radius:999px}
+.pill.blue{background:#1d4ed8}
+.reels{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#0a1628;border-radius:999px;padding:7px 14px;box-shadow:inset 0 2px 8px #000}
+.reel{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#cbd5e1 18% 32%,#0a1628 32% 100%);position:relative;border:2px solid #475569;flex-shrink:0}
+.reel:before{content:"";position:absolute;inset:11px;border-radius:50%;background:conic-gradient(#fff 0 30deg,transparent 30deg 60deg,#fff 60deg 90deg,transparent 90deg 120deg,#fff 120deg 150deg,transparent 150deg 180deg,#fff 180deg 210deg,transparent 210deg 240deg,#fff 240deg 270deg,transparent 270deg 300deg,#fff 300deg 330deg,transparent 330deg 360deg)}
+.playing .reel{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now{margin-top:10px;font-size:13px;color:#dbeafe;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.now b{color:#fff}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:13px}
+@media(max-width:560px){.controls{grid-template-columns:repeat(3,1fr)}}
+.controls button{padding:13px 4px 10px;border-radius:12px;background:linear-gradient(180deg,#f1f5f9,#94a3b8);color:#0a1628;font-weight:900;font-size:12px;box-shadow:0 4px 0 #475569,0 7px 14px rgba(0,0,0,.4);line-height:1}
+.controls button small{display:block;font-size:9px;letter-spacing:.12em;margin-top:3px;opacity:.7}
+.controls button:active{transform:translateY(3px);box-shadow:0 1px 0 #475569}
+.controls button.play{background:linear-gradient(180deg,#60a5fa,#1d4ed8);color:white;box-shadow:0 4px 0 #1e3a5f,0 10px 20px rgba(37,99,235,.5)}
+.controls button.eject{background:linear-gradient(180deg,#1e293b,#020617);color:#dbeafe;border:1px solid #334155}
+.vu{display:flex;gap:10px;margin-top:12px}
+.vu-box{flex:1;background:linear-gradient(180deg,#fefce8,#fde68a);border-radius:10px;padding:8px 10px 9px;color:#0a1628;box-shadow:inset 0 1px 0 #fff, 0 4px 10px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.vu-box b{font-size:10px;letter-spacing:.14em}
+.vu-scale{display:flex;justify-content:space-between;font-size:9px;opacity:.6;margin-top:4px}
+.needle{height:5px;background:#0a1628;border-radius:99px;margin-top:7px;position:relative;overflow:hidden}
+.needle i{position:absolute;left:0;top:0;bottom:0;width:28%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px;transition:width .18s}
+.playing .needle i{animation:vu .5s ease-in-out infinite alternate}
+@keyframes vu{from{width:18%}to{width:88%}}
+.knobs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.knob{background:linear-gradient(180deg,#0b1e3a,#071426);border:1px solid #1e3a5f;border-radius:14px;padding:11px 8px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.knob b{font-size:10px;letter-spacing:.15em;color:#93c5fd}
+.knob .dial{width:54px;height:54px;border-radius:50%;margin:9px auto 5px;background:radial-gradient(circle at 32% 28%,#e2e8f0,#64748b 55%,#0f172a);box-shadow:0 5px 12px rgba(0,0,0,.6), inset 0 -2px 4px rgba(0,0,0,.4);position:relative}
+.knob .dial:after{content:"";position:absolute;left:50%;top:5px;width:3px;height:17px;background:#2563eb;border-radius:99px;box-shadow:0 0 6px #2563eb}
+.knob span{font-size:12px;color:#dbeafe}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.listen a{display:block;text-align:center;padding:11px 8px;border-radius:11px;background:#0a1628;border:1px solid #2563eb;color:#dbeafe;text-decoration:none;font-weight:800;font-size:13px}
+.listen a:first-child{grid-column:span 2;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:white;box-shadow:0 8px 18px rgba(37,99,235,.4)}
+/* HAND */
+#handStage{position:absolute;left:50%;top:-6px;width:min(360px,86%);aspect-ratio:360/340;transform:translate(-50%,-118%) rotate(-3deg) scale(.92);opacity:0;pointer-events:none;z-index:30;transition:transform .68s cubic-bezier(.22,.9,.28,1), opacity .32s ease;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+#handStage.show{opacity:1;transform:translate(-50%,-42%) rotate(-1deg) scale(1)}
+#handStage.insert{transform:translate(-50%,6%) rotate(0deg) scale(1)}
+#handStage.release{transform:translate(-50%,-88%) rotate(7deg) scale(.96);opacity:0}
+#handStage svg{width:100%;height:auto;display:block;overflow:visible}
+.handHint{position:absolute;left:50%;top:-8px;transform:translateX(-50%);background:#0a1628;border:1px solid #38bdf8;color:#dbeafe;font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5);opacity:0;transition:.3s}
+#handStage.show .handHint{opacity:1}
+/* PICKER */
+.picker{margin-top:18px;background:linear-gradient(180deg, rgba(10,28,51,.92), rgba(2,6,23,.96));border:1px solid #1e3a5f;border-radius:20px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.picker-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.picker-top h2{font-size:18px}
+.picker-top h2 span{color:#93c5fd;font-weight:400;font-size:13px;margin-left:6px}
+.count{font-size:12px;color:#93c5fd;background:#071426;border:1px solid #1e3a5f;padding:7px 10px;border-radius:999px}
+.picker-grid{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;margin-top:12px;align-items:start}
+@media(max-width:760px){.picker-grid{grid-template-columns:1fr}}
+.picker-grid input,.picker-grid select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #1e3a5f;background:#020617;color:white;outline:none;font-size:14px}
+.picker-grid select{appearance:none}
+.detail{background:#020617;border:1px solid #1e3a5f;border-radius:14px;padding:13px 14px;margin-top:12px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.detail .avatar{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#0ea5e9);display:grid;place-items:center;font-size:22px;font-weight:900;color:white;flex-shrink:0;box-shadow:0 8px 18px rgba(37,99,235,.4)}
+.detail h3{font-size:19px;line-height:1.1}
+.detail p{font-size:13px;color:#bfdbfe;line-height:1.5;margin-top:3px}
+.detail .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.detail .tags span{font-size:11px;background:#1e3a5f;padding:4px 9px;border-radius:999px}
+.detail-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+form.add{margin-top:16px;background:#071426;border:1px solid #1e3a5f;border-radius:16px;padding:14px}
+form.add h3{font-size:16px;margin-bottom:10px}
+form.add .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){form.add .row{grid-template-columns:1fr}}
+form.add input,form.add select,form.add textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #1e3a5f;background:#020617;color:white}
+form.add textarea{grid-column:span 2;min-height:56px}
+footer{text-align:center;color:#64748b;font-size:12px;padding:18px 8px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="badge"><i></i> ARGENTINA • BLUES EN CASTELLANO • DESDE 1969</div>
+<h1>BLUES <em>ARGENTINO</em></h1>
+<p class="sub">Pasacasette — <b>Vos no elegís, el blues te elige.</b></p>
+<div class="topbtns">
+<button class="btn primary" onclick="sorprendeme()">▶ SORPRENDEME</button>
+<button class="btn" onclick="document.getElementById('picker').scrollIntoView({behavior:'smooth'})">Elegir artista ↓</button>
+<button class="btn ghost" onclick="toggleAdd()">+ Agregar cassette</button>
+</div>
+</header>
+<div class="wrap">
+<div class="spot"></div>
+<div class="deck" id="deck">
+<div class="wood left"></div><div class="wood right"></div>
+<div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+<div class="brand"><div><b>AZUL NEGRO</b><br><small>STEREO CASSETTE DECK • AUTO REVERSE • DOLBY</small></div><div class="leds"><span class="dot" id="ledPlay"></span> PLAY <span class="dot rec" id="ledRec"></span> REC <span style="margin-left:6px">🔵 BLUES</span></div></div>
+<div class="deck-grid">
+<div>
+<div class="windowWrap">
+<div class="window" id="window">
+<div class="slot" id="slot"></div>
+<div class="cassette-in empty" id="cassetteIn">
+<h3 id="cTitle">SIN CASSETTE</h3>
+<p id="cDesc">Tocá SORPRENDEME para escuchar un blues.</p>
+<div class="meta"><span class="pill" id="cStyle">—</span><span class="pill">LADO A • 60 • CHROME</span><span class="pill blue">BLUES ARGENTINO</span></div>
+<div class="reels"><div class="reel"></div><div style="flex:1;text-align:center;font-size:11px;letter-spacing:.22em;color:#93c5fd">AZUL NEGRO • STEREO</div><div class="reel"></div></div>
+</div>
+<div class="now"><span id="now">Ahora suena: —</span><span id="nowSide" style="color:#93c5fd">LADO A</span></div>
+</div>
+<!-- MANO -->
+<div id="handStage" aria-hidden="true">
+<div class="handHint" id="handHint"></div>
+<svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfa8"/><stop offset=".55" stop-color="#e6ab7f"/><stop offset="1" stop-color="#c98758"/></linearGradient>
+<linearGradient id="skinDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d69a6b"/><stop offset="1" stop-color="#a9714a"/></linearGradient>
+<linearGradient id="cassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbeafe"/><stop offset="1" stop-color="#b9cdf5"/></linearGradient>
+<linearGradient id="labelG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<!-- sombra -->
+<ellipse cx="180" cy="322" rx="140" ry="12" fill="#000" opacity=".35"/>
+<!-- CASSETTE EN LA MANO -->
+<g filter="url(#soft)">
+<rect x="22" y="128" width="316" height="178" rx="12" fill="url(#cassG)" stroke="#64748b" stroke-width="1.5"/>
+<rect x="22" y="128" width="316" height="22" rx="11" fill="url(#labelG)" opacity=".95"/>
+<text x="36" y="144" font-family="Ubuntu, sans-serif" font-size="11" font-weight="900" letter-spacing="2" fill="white">AZUL NEGRO • BLUES ARGENTINO</text>
+<rect x="36" y="162" width="288" height="58" rx="8" fill="#fff" stroke="#bfdbfe"/>
+<text id="handName" x="48" y="188" font-family="Ubuntu, sans-serif" font-size="21" font-weight="900" fill="#0a1628">MANAL</text>
+<text id="handStyle" x="48" y="208" font-family="Ubuntu, sans-serif" font-size="10" letter-spacing="1.5" fill="#1e3a5f">BLUES CLÁSICO • LADO A • 60</text>
+<rect x="36" y="232" width="288" height="46" rx="23" fill="#0a1628"/>
+<circle cx="72" cy="255" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
+<circle cx="288" cy="255" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
+<text x="160" y="259" font-family="Ubuntu, sans-serif" font-size="9" letter-spacing="2" fill="#93c5fd" text-anchor="middle">CHROME • 60</text>
+<circle cx="36" cy="142" r="4" fill="#64748b"/><circle cx="324" cy="142" r="4" fill="#64748b"/><circle cx="36" cy="292" r="4" fill="#64748b"/><circle cx="324" cy="292" r="4" fill="#64748b"/>
+</g>
+<!-- MANO -->
+<g filter="url(#soft)">
+<!-- muñeca -->
+<path d="M198 0 L292 0 L306 92 L208 100 L196 42 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<path d="M208 78 L300 72" stroke="#c98758" stroke-width="1.5" opacity=".6"/>
+<!-- palma -->
+<path d="M168 46 Q198 18 258 26 Q316 34 322 88 Q324 130 272 144 Q210 152 178 132 Q158 112 168 46 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<!-- dedos sobre el frente del cassette -->
+<g>
+<path d="M182 102 Q178 168 186 208 Q190 222 204 222 Q218 222 220 206 Q224 168 220 108 Q204 98 182 102 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<path d="M222 108 Q218 178 226 218 Q230 232 244 232 Q258 232 260 216 Q264 178 260 110 Q242 100 222 108 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<path d="M262 108 Q258 176 266 214 Q270 228 284 228 Q298 228 300 212 Q304 176 300 110 Q282 100 262 108 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<path d="M302 100 Q300 152 306 186 Q310 198 320 198 Q330 198 331 186 Q334 152 330 102 Q316 94 302 100 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<!-- nudillos -->
+<path d="M190 138 Q204 132 216 138" stroke="#c98758" stroke-width="1.4" fill="none" opacity=".7"/>
+<path d="M230 142 Q244 136 258 142" stroke="#c98758" stroke-width="1.4" fill="none" opacity=".7"/>
+<path d="M270 142 Q284 136 296 142" stroke="#c98758" stroke-width="1.4" fill="none" opacity=".7"/>
+<!-- uñas -->
+<ellipse cx="202" cy="208" rx="9" ry="11" fill="#fde8d8" stroke="#d69a6b" stroke-width="1"/>
+<ellipse cx="242" cy="218" rx="9" ry="11" fill="#fde8d8" stroke="#d69a6b" stroke-width="1"/>
+<ellipse cx="282" cy="214" rx="9" ry="11" fill="#fde8d8" stroke="#d69a6b" stroke-width="1"/>
+<ellipse cx="320" cy="186" rx="7" ry="9" fill="#fde8d8" stroke="#d69a6b" stroke-width="1"/>
+<!-- sombras entre dedos -->
+<path d="M220 130 L222 190" stroke="#a9714a" stroke-width="1" opacity=".45"/>
+<path d="M260 132 L262 190" stroke="#a9714a" stroke-width="1" opacity=".45"/>
+<path d="M300 132 L302 178" stroke="#a9714a" stroke-width="1" opacity=".45"/>
+</g>
+<!-- pulgar -->
+<path d="M172 68 Q118 76 108 118 Q102 150 128 164 Q156 172 176 146 Q188 118 184 84 Q178 68 172 68 Z" fill="url(#skin)" stroke="#a9714a" stroke-width="1"/>
+<path d="M122 96 Q140 88 160 92" stroke="#c98758" stroke-width="1.3" fill="none" opacity=".7"/>
+<ellipse cx="132" cy="136" rx="8" ry="12" fill="#fde8d8" stroke="#d69a6b" stroke-width="1" transform="rotate(-18 132 136)"/>
+<!-- brillo -->
+<path d="M210 38 Q250 28 292 38" stroke="#fff" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
+</div>
+</div>
+<div class="controls">
+<button onclick="rew()">◀◀<small>REW</small></button>
+<button class="play" onclick="play()">▶<small>PLAY</small></button>
+<button onclick="ff()">▶▶<small>FF</small></button>
+<button onclick="pause()">❚❚<small>PAUSE</small></button>
+<button onclick="stop()">■<small>STOP</small></button>
+<button class="eject" onclick="eject()">⏏<small>EJECT</small></button>
+</div>
+<div class="vu"><div class="vu-box"><b>CANAL IZQUIERDO • L</b><div class="vu-scale"><span>-20</span><span>-10</span><span>0</span><span>+3</span></div><div class="needle"><i></i></div></div><div class="vu-box"><b>CANAL DERECHO • R</b><div class="vu-scale"><span>-20</span><span>-10</span><span>0</span><span>+3</span></div><div class="needle"><i></i></div></div></div>
+</div>
+<div>
+<div class="knobs"><div class="knob"><b>VOLUMEN</b><div class="dial"></div><span>7</span></div><div class="knob"><b>BALANCE</b><div class="dial"></div><span>Centro</span></div><div class="knob"><b>AGUDOS</b><div class="dial"></div><span>+2</span></div></div>
+<div class="listen" id="listenLinks">
+<a id="linkYT" href="#" target="_blank" rel="noopener">▶ Escuchar disco completo en YouTube</a>
+<a id="linkYTM" href="#" target="_blank" rel="noopener">YouTube Music</a>
+<a id="linkSP" href="#" target="_blank" rel="noopener">Spotify</a>
+<a id="linkDZ" href="#" target="_blank" rel="noopener">Deezer</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="picker" id="picker">
+<div class="picker-top"><h2>Elegir artista</h2><span class="count" id="count"></span></div>
+<div class="picker-grid">
+<input id="buscador" placeholder="Buscar artista… Manal, Pappo, Mississippi…" oninput="filtrarPicker()">
+<select id="pickerSelect" onchange="onPickerChange()"></select>
+<button class="btn primary" id="btnCargar" onclick="cargarSeleccionado()">✋ Insertar este cassette</button>
+</div>
+<div class="detail" id="detail">
+<div class="avatar" id="detailAvatar">M</div>
+<div style="flex:1;min-width:220px"><h3 id="detailName">Elegí un artista</h3><p id="detailDesc">Elegí un artista para escucharlo.</p><div class="tags" id="detailTags"></div></div>
+<div class="detail-actions"><button class="btn" onclick="sorprendeme()">▶ Sorprendeme</button><button class="btn ghost" id="btnEliminar" onclick="eliminarSeleccionado()" style="display:none">Eliminar mi cassette</button></div>
+</div>
+<form class="add" id="agregar" onsubmit="agregar(event)" style="display:none">
+<h3>➕ Agregá tu cassette</h3>
+<div class="row">
+<input id="nNombre" placeholder="Nombre del artista *" required>
+<select id="nEstilo"><option>Blues Rock</option><option>Blues Clásico</option><option>Blues en Castellano</option><option>Blues Eléctrico</option><option>Blues Femenino</option><option>Blues Contemporáneo</option></select>
+<input id="nOrigen" placeholder="Época / Ciudad — Ej: 2010s, La Rioja">
+<input id="nLink" placeholder="Link de YouTube (opcional)">
+<textarea id="nFrase" placeholder="Frase corta sobre el artista…"></textarea>
+</div>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn primary" type="submit">Guardar cassette</button><button type="button" class="btn ghost" onclick="borrarMios()">Borrar mis agregados</button><button type="button" class="btn ghost" onclick="resetear()">Restablecer colección</button></div>
+</form>
+</div>
+<footer>Blues Argentino • Pasacasette</footer>
+</div>
+<script>
+const base=[
+{n:"Manal",e:"Blues Clásico",o:"1969 • Buenos Aires",d:"El primer blues en castellano del mundo. La trilogía fundacional."},
+{n:"Pappo's Blues",e:"Blues Rock",o:"1971 • Buenos Aires",d:"Pappo, el Carpo. Guitarra que te parte al medio."},
+{n:"Memphis la Blusera",e:"Blues Rock",o:"1978 • Buenos Aires",d:"Blues de barrio, de noche y de ruta. Un clásico que no falla."},
+{n:"La Mississippi",e:"Blues Rock",o:"1988 • Buenos Aires",d:"Treinta años remándola. Blues con alma de rock argentino."},
+{n:"Las Blacanblus",e:"Blues Femenino",o:"1992 • Buenos Aires",d:"Cuatro mujeres que pusieron el blues argentino en lo más alto."},
+{n:"Botafogo",e:"Blues Eléctrico",o:"1970s • Buenos Aires",d:"Miguel 'Botafogo' Vilanova. Puro feeling y viola."},
+{n:"Ciro Fogliatta",e:"Blues Clásico",o:"1960s • Rosario",d:"Pionero, de Los Gatos a Polifemo. Historia viva del blues."},
+{n:"Javier Martínez",e:"Blues en Castellano",o:"1969 • Buenos Aires",d:"La voz de Manal. El que cantó el blues en castellano primero."},
+{n:"Claudio Gabis",e:"Blues Clásico",o:"1969 • Buenos Aires",d:"Guitarra, piano y armónica de Manal. Maestro total."},
+{n:"Alejandro Medina",e:"Blues Clásico",o:"1969 • Buenos Aires",d:"Bajo de Manal y de Aeroblus. El pulso del blues argentino."},
+{n:"Aeroblus",e:"Blues Rock",o:"1977 • Buenos Aires",d:"El trío fugaz de Pappo y Medina. Potencia pura."},
+{n:"Gabriel Grätzer",e:"Blues Clásico",o:"1990s • Buenos Aires",d:"Investigador y bluesman. El blues como forma de vida."},
+{n:"Daniel Raffo",e:"Blues Eléctrico",o:"1988 • Buenos Aires",d:"King Size Blues. El blues en su idioma original, impecable."},
+{n:"Claudia Puyó",e:"Blues Femenino",o:"1980s • Buenos Aires",d:"Voz enorme, de las grandes bluseras argentinas."},
+{n:"Vanesa Harbek",e:"Blues Contemporáneo",o:"2000s • Buenos Aires",d:"Guitarra y voz. Blues actual con garra."},
+{n:"Caburoblus",e:"Blues Contemporáneo",o:"2000s • Rosario",d:"Caburo, del Festival Yo Nací en Rosario. Blues de pura cepa."},
+{n:"Las Blusettes",e:"Blues Femenino",o:"2010s • Buenos Aires",d:"Nueva generación de bluseras. Frescura y swing."},
+{n:"Nasta Super",e:"Blues Contemporáneo",o:"2010s • Buenos Aires",d:"Blues de garage, crudo y directo."},
+{n:"Fósforo y la Monte Hermoso",e:"Blues Contemporáneo",o:"2010s • Buenos Aires",d:"Blues psicodélico y de ruta, bien argentino."},
+{n:"El Alambique",e:"Blues Contemporáneo",o:"2010s • Buenos Aires",d:"Destilan blues como en un alambique. Artesanal."},
+{n:"Blues del Sur",e:"Blues Contemporáneo",o:"2010s • Buenos Aires",d:"Blues del sur del conurbano, con barrio y corazón."},
+{n:"Conejo Jolivet",e:"Blues Eléctrico",o:"1970s • Buenos Aires",d:"Gabriel 'Conejo' Jolivet. Guitarra de Pappo's Blues y de toda la historia."}
+];
+let custom=JSON.parse(localStorage.getItem('blues_mios')||'[]');
+let all=[...base,...custom];
+let current=null, isPlaying=false, animating=false, selectedIdx=0;
+function links(a){const q=encodeURIComponent(a.n+" disco completo full album");return{yt:"https://www.youtube.com/results?search_query="+q,ytm:"https://music.youtube.com/search?q="+q,sp:"https://open.spotify.com/search/"+encodeURIComponent(a.n),dz:"https://www.deezer.com/search/"+encodeURIComponent(a.n)}}
+function filtrarPicker(){
+  const q=(document.getElementById('buscador').value||'').toLowerCase();
+  const sel=document.getElementById('pickerSelect');
+  const filtered=all.map((a,i)=>({a,i})).filter(x=>x.a.n.toLowerCase().includes(q)||x.a.d.toLowerCase().includes(q)||x.a.e.toLowerCase().includes(q));
+  sel.innerHTML=filtered.map(x=>`<option value="${x.i}">${x.a.n} — ${x.a.e}</option>`).join('');
+  document.getElementById('count').textContent=filtered.length+" artistas • "+all.length+" en total";
+  if(filtered.length){selectedIdx=filtered[0].i; onPickerChange(true);}
+}
+function onPickerChange(fromFilter){
+  const sel=document.getElementById('pickerSelect');
+  if(!sel.value) return;
+  selectedIdx=parseInt(sel.value,10);
+  const a=all[selectedIdx];
+  document.getElementById('detailAvatar').textContent=a.n.charAt(0);
+  document.getElementById('detailName').textContent=a.n;
+  document.getElementById('detailDesc').textContent=a.d+" — "+a.o;
+  document.getElementById('detailTags').innerHTML=`<span>${a.e}</span><span>${a.o}</span>${a.mio?'<span style="background:#7f1d1d">AGREGADO POR VOS</span>':''}`;
+  document.getElementById('btnEliminar').style.display=a.mio?'inline-block':'none';
+}
+function cargarSeleccionado(){ if(animating) return; animarMano(selectedIdx, false); }
+function sorprendeme(){ if(animating) return; let i=Math.floor(Math.random()*all.length); if(current && all.length>1){ let tries=0; while(all[i]===current && tries<10){ i=Math.floor(Math.random()*all.length); tries++; } } animarMano(i, true); }
+function animarMano(idx, esSorteo){
+  animating=true;
+  const a=all[idx];
+  document.getElementById('handName').textContent=a.n.length>18? a.n.slice(0,18)+'…' : a.n;
+  document.getElementById('handStyle').textContent=(a.e+" • LADO A • 60").toUpperCase();
+  document.getElementById('handHint').textContent= a.n.toUpperCase();
+  const stage=document.getElementById('handStage');
+  const slot=document.getElementById('slot');
+  document.getElementById('cassetteIn').classList.remove('pop');
+  stage.classList.remove('release','insert');
+  requestAnimationFrame(()=>{ stage.classList.add('show'); });
+  setTimeout(()=>{ stage.classList.add('insert'); slot.classList.add('glow'); }, 750);
+  setTimeout(()=>{
+    stage.classList.remove('insert');
+    stage.classList.add('release');
+    slot.classList.remove('glow');
+    finalizarCarga(idx);
+  }, 1450);
+  setTimeout(()=>{ stage.classList.remove('show','release'); animating=false; }, 2150);
+}
+function finalizarCarga(idx){
+  current=all[idx]; const L=links(current);
+  const box=document.getElementById('cassetteIn');
+  box.classList.remove('empty');
+  document.getElementById('cTitle').textContent=current.n;
+  document.getElementById('cDesc').textContent=current.d+" — "+current.o;
+  document.getElementById('cStyle').textContent=current.e;
+  document.getElementById('now').textContent="Ahora suena: "+current.n+" — Lado A";
+  document.getElementById('nowSide').textContent="LADO A • "+current.e.toUpperCase();
+  document.getElementById('linkYT').href=L.yt; document.getElementById('linkYTM').href=L.ytm; document.getElementById('linkSP').href=L.sp; document.getElementById('linkDZ').href=L.dz;
+  box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  document.getElementById('deck').scrollIntoView({behavior:'smooth',block:'center'});
+  play();
+}
+function play(){ if(!current){alert('Primero tocá SORPRENDEME o elegí un artista.');return;} isPlaying=true; document.getElementById('deck').classList.add('playing'); document.getElementById('ledPlay').classList.add('on');}
+function pause(){isPlaying=false; document.getElementById('deck').classList.remove('playing'); document.getElementById('ledPlay').classList.remove('on');}
+function stop(){pause();}
+function rew(){}
+function ff(){}
+function eject(){
+  if(animating) return;
+  if(!current){ return; }
+  animating=true;
+  pause();
+  const a=current;
+  document.getElementById('handName').textContent=a.n.length>18? a.n.slice(0,18)+'…' : a.n;
+  document.getElementById('handHint').textContent= a.n.toUpperCase();
+  const stage=document.getElementById('handStage');
+  stage.classList.remove('release'); stage.classList.add('show');
+  setTimeout(()=>{ stage.classList.add('insert'); }, 650);
+  setTimeout(()=>{
+    document.getElementById('cassetteIn').classList.add('empty');
+    document.getElementById('cTitle').textContent='SIN CASSETTE';
+    document.getElementById('cDesc').textContent='Tocá SORPRENDEME para escuchar un blues.';
+    document.getElementById('cStyle').textContent='—';
+    document.getElementById('now').textContent='Ahora suena: —';
+    document.getElementById('nowSide').textContent='LADO A';
+    current=null;
+    stage.classList.remove('insert'); stage.classList.add('release');
+  }, 1250);
+  setTimeout(()=>{ stage.classList.remove('show','release'); animating=false; }, 1950);
+}
+function toggleAdd(){ const f=document.getElementById('agregar'); f.style.display = f.style.display==='none'?'block':'none'; if(f.style.display==='block') f.scrollIntoView({behavior:'smooth'}); }
+function agregar(e){e.preventDefault(); const a={n:document.getElementById('nNombre').value.trim(),e:document.getElementById('nEstilo').value,o:document.getElementById('nOrigen').value.trim()||'Argentina',d:document.getElementById('nFrase').value.trim()||'Cassette agregado por vos.',mio:true}; if(!a.n) return; custom.push(a); localStorage.setItem('blues_mios',JSON.stringify(custom)); all=[...base,...custom]; e.target.reset(); filtrarPicker(); document.getElementById('buscador').value=''; filtrarPicker(); alert('Cassette guardado: '+a.n);}
+function eliminarSeleccionado(){ const a=all[selectedIdx]; if(!a.mio) return; custom=custom.filter(x=>x.n!==a.n); localStorage.setItem('blues_mios',JSON.stringify(custom)); all=[...base,...custom]; filtrarPicker(); }
+function borrarMios(){custom=[]; localStorage.removeItem('blues_mios'); all=[...base]; filtrarPicker();}
+function resetear(){borrarMios(); document.getElementById('buscador').value=''; filtrarPicker();}
+filtrarPicker();
+</script>
+</body>
+</html>
